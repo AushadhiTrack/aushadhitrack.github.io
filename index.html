@@ -9,50 +9,119 @@
 <meta property="og:title" content="AushadhiTrack">
 <meta property="og:description" content="Medicine reminders, dose history and stock for the whole family on one Android phone.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="bar"><a class="brand" href="./"><img src="icon.svg" alt="">AushadhiTrack</a><a href="privacy.html">Privacy policy</a></div>
-  <div class="hero">
-    <div>
-      <h1>Everyone’s medicines, on one phone</h1>
-      <p>AushadhiTrack reminds you when each person’s dose is due, keeps a record of what was taken, and shows when to buy more.</p>
-      <a class="get" href="https://github.com/AushadhiTrack/aushadhitrack.github.io/releases/download/v2.0.0/AushadhiTrack-2.0.0.apk">Download AushadhiTrack 2.0.0</a>
-      <p class="fine">Free, 1.6 MB, no account. For Android 8.0 or newer. <a href="#install">How to install it</a></p>
+<header class="top">
+  <div class="wrap">
+    <div class="bar"><a class="brand" href="./"><img src="icon.svg" alt="">AushadhiTrack</a><a href="privacy.html">Privacy policy</a></div>
+    <div class="hero">
+      <div>
+        <h1>Everyone’s medicines, on one phone</h1>
+        <p>AushadhiTrack reminds you when each person’s dose is due, records what was taken, and shows when to buy more.</p>
+        <a class="get" href="https://github.com/AushadhiTrack/aushadhitrack.github.io/releases/download/v2.0.0/AushadhiTrack-2.0.0.apk">Download AushadhiTrack 2.0.0</a>
+        <p class="fine">Free, 1.6 MB, no account. Needs Android 8.0 or newer. <a href="#install">Read how to install it</a> first.</p>
+      </div>
+      <div class="day" id="day">
+        <h2>Today</h2>
+        <p id="pending" aria-live="polite">3 doses pending</p>
+        <div class="tabs" role="group" aria-label="Show doses for"><button aria-pressed="true" data-who="">Everyone</button><button aria-pressed="false" data-who="1">Person 1</button><button aria-pressed="false" data-who="2">Person 2</button></div>
+        <ul class="doses">
+          <li data-who="1" data-left="10"><div><span>8:00 am · Person 1</span><b>Medicine A</b><span>1 tablet · <span class="left"></span></span></div><div class="act" role="group" aria-label="Medicine A, 8:00 am"><button aria-pressed="true">✓ Taken</button><button class="no" aria-pressed="false">✕ Missed</button></div></li>
+          <li data-who="2" data-left="14"><div><span>9:00 am · Person 2</span><b>Medicine B</b><span>1 capsule · <span class="left"></span></span></div><div class="act" role="group" aria-label="Medicine B, 9:00 am"><button aria-pressed="false">✓ Taken</button><button class="no" aria-pressed="false">✕ Missed</button></div></li>
+          <li data-who="1" data-left="6"><div><span>2:00 pm · Person 1</span><b>Medicine C</b><span>1 tablet · <span class="left"></span></span></div><div class="act" role="group" aria-label="Medicine C, 2:00 pm"><button aria-pressed="false">✓ Taken</button><button class="no" aria-pressed="false">✕ Missed</button></div></li>
+          <li data-who="2" data-left="20"><div><span>9:00 pm · Person 2</span><b>Medicine D</b><span>1 tablet · <span class="left"></span></span></div><div class="act" role="group" aria-label="Medicine D, 9:00 pm"><button aria-pressed="false">✓ Taken</button><button class="no" aria-pressed="false">✕ Missed</button></div></li>
+        </ul>
+        <p>Try it: tap Taken or Missed. People and medicines are made up.</p>
+      </div>
     </div>
-    <div><div class="demo" role="img" aria-label="Example: a morning dose for Person 1 with Taken and Missed buttons"><small>8:00 am · Person 1</small><b>Medicine A</b><small>1 tablet · After food</small><div class="btns"><span>✓ Taken</span><span class="no">✕ Missed</span></div></div><p class="made">Example only. Names are made up.</p></div>
   </div>
-</div></header>
+</header>
 <main>
   <section><div class="wrap">
-    <h2>What it does</h2>
-    <div class="three">
-      <figure><div class="demo" role="img" aria-label="Example: 10 tablets in stock, 5 days remaining"><div class="row"><span>Current stock</span><b>10 tablets</b></div><div class="row"><span>Remaining</span><b>5 days</b></div></div><figcaption><h3>Counts what is left</h3><p>Each dose marked Taken comes off the stock. You get a low stock label when two days or less remain, and can note when a refill is ordered.</p></figcaption></figure>
-      <figure><div class="demo" role="img" aria-label="Example: a morning and a night dose"><div class="row"><span>Morning</span><b>8:00 am</b></div><div class="row"><span>Night</span><b>9:00 pm</b></div></div><figcaption><h3>Rings only when it should</h3><p>Set times, days, and start and end dates. Mark a dose Taken or Missed from the notification. A dose you already recorded doesn’t ring.</p></figcaption></figure>
-      <figure><div class="demo" role="img" aria-label="Example: one dose taken, one missed"><div class="row"><span>Medicine A</span><b>✓ Taken</b></div><div class="row"><span>Medicine B</span><b class="no">✕ Missed</b></div></div><figcaption><h3>Remembers for three months</h3><p>See what each person took or missed, day by day. Forgot to record a dose? Go back up to seven days and add it.</p></figcaption></figure>
+    <h2>A quick look</h2>
+    <div class="phones" tabindex="0" role="group" aria-label="Example screens">
+      <figure><div class="phone" role="img" aria-label="Drawing of a dose reminder with Taken and Missed buttons"><header>8:00 am</header><div class="c">AushadhiTrack<b>Person 1: Medicine A</b>1 tablet · After food<div class="btn"><i>Taken</i><i class="no">Missed</i></div></div><div class="c">AushadhiTrack<b>Person 2: Medicine B</b>1 capsule · Before food<div class="btn"><i>Taken</i><i class="no">Missed</i></div></div></div><figcaption><b>Reminders</b>Answer from the notification, without opening the app.</figcaption></figure>
+      <figure><div class="phone" role="img" aria-label="Drawing of a medicine with 10 tablets left, enough for 10 days"><header>Medicine A</header><h3>When to take</h3><div class="c"><div class="r"><span>Morning</span><b>8:00 am</b></div></div><h3>Stock</h3><div class="c"><div class="r"><span>Current stock</span><b>10 tablets</b></div><div class="r"><span>Daily use</span><b>1 tablet</b></div><div class="r"><span>Remaining</span><b>10 days</b></div><div class="r"><span>Status</span><b>✓ Good</b></div></div></div><figcaption><b>Stock</b>See how many days are left for each medicine.</figcaption></figure>
+      <figure><div class="phone" role="img" aria-label="Drawing of dose history for Person 1"><header>Person 1</header><h3>Today</h3><div class="c"><div class="r"><span>Medicine A</span><b>✓ Taken</b></div></div><h3>Yesterday</h3><div class="c"><div class="r"><span>Medicine A</span><b>✓ Taken</b></div><div class="r"><span>Medicine C</span><b class="no">✕ Missed</b></div></div></div><figcaption><b>History</b>Look back over the last three months.</figcaption></figure>
+    </div>
+    <p class="made">Drawings, not real records.</p>
+  </div></section>
+  <section><div class="wrap">
+    <h2>What it does for your family</h2>
+    <div class="does">
+      <div><h3>Rings only when it should</h3><p>A dose you already recorded doesn’t ring. Set times, days of the week, and start and end dates.</p></div>
+      <div><h3>Counts what is left</h3><p>Each dose marked Taken comes off the stock. A missed dose doesn’t.</p></div>
+      <div><h3>Shows when to buy more</h3><p>You see a low stock label at two days or less, and can mark a refill as ordered, then received.</p></div>
+      <div><h3>Keeps everyone together</h3><p>One list for the whole family each day. Nobody else needs the app or an account.</p></div>
+      <div><h3>Lets you catch up</h3><p>Forgot to record a dose? Go back up to seven days and add it.</p></div>
+      <div><h3>Leaves decisions to doctors</h3><p>It records what you enter. It doesn’t check doses or suggest medicines, and it isn’t medical advice.</p></div>
     </div>
   </div></section>
-  <div class="band"><div class="wrap">
-    <div><h2>It stays on your phone</h2><p>The app has no internet permission, so it cannot send your family’s records anywhere. There are no accounts, ads or tracking.</p><p>That also means <strong>there is no backup</strong>. If the phone is lost or the app is uninstalled, the records are gone.</p></div>
-    <div><h2>It is not medical advice</h2><p>AushadhiTrack records what you enter. It doesn’t check doses, suggest medicines or warn about combinations. Always follow your doctor or pharmacist.</p><p>Phones can delay or block notifications, so don’t rely on it as the only reminder for a critical medicine.</p></div>
+  <div class="proof"><div class="wrap">
+    <div>
+      <h2>No internet permission</h2>
+      <p>An Android app can only go online if it asks for internet permission. AushadhiTrack doesn’t ask, so it can’t send your family’s records to a server.</p>
+      <p>There are no ads, no tracking and no accounts.</p>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <dl>
+      <div><dt>Notifications</dt><dd>To show dose reminders. You can refuse</dd></div>
+      <div><dt>Alarms</dt><dd>To remind you at the exact time</dd></div>
+      <div><dt>Run after restart</dt><dd>To set the next reminder again</dd></div>
+      <div class="none"><dt>Internet</dt><dd>Never asked for</dd></div>
+    </dl>
   </div></div>
   <section id="install"><div class="wrap">
-    <h2>Install or update</h2>
-    <ol>
-      <li>Tap Download on your Android phone, then open the file.</li>
-      <li>If Android asks, allow your browser to install apps, then go back.</li>
-      <li>Tap Install. Play Protect may ask to scan the app, because it isn’t from the Play Store.</li>
-      <li>Open the app and allow notifications when it asks on the Today screen.</li>
+    <h2>Install it</h2>
+    <ol class="steps">
+      <li><h3>Download the file</h3><p>Use the button on this page. Don’t install a copy that someone forwards to you.</p></li>
+      <li><h3>Open it</h3><p>Android asks whether your browser may install apps. Allow it for this install. You can turn it off again afterwards.</p></li>
+      <li><h3>Allow notifications</h3><p>Add a person and a medicine. The Today screen then asks to allow notifications, which reminders need.</p></li>
     </ol>
-    <p class="note"><strong>Already using AushadhiTrack? Install over it. Don’t uninstall first.</strong> Uninstalling deletes all your records. If Android says the app can’t be installed, stop and keep the old one.</p>
-    <h2 style="margin-top:3rem">If reminders come late</h2>
-    <p>Many phones stop apps in the background to save battery. In AushadhiTrack, open Settings, then Open battery settings, and set the app to “Not optimised” or “Unrestricted”.</p>
-    <p>On Xiaomi, Redmi, Oppo, Vivo, Realme and OnePlus phones, also look for “Autostart” or “Allow background activity” in the phone’s settings for the app, and turn it on. Then test with a dose a few minutes away and the screen off.</p>
-    <h2 style="margin-top:3rem">Check the file</h2>
-    <p>SHA-256 of AushadhiTrack-2.0.0.apk:<br><code>7958281441f22e0fa17431c80f09e43fd298ff094c99b2b3b88a72773f228922</code></p>
+    <div class="trouble">
+      <h3>Already have AushadhiTrack?</h3>
+      <p>Download the new file, open it and choose Update. <strong>Don’t uninstall the old version first, or you lose all your records.</strong> If Android says it can’t be installed, stop and keep the old one.</p>
+      <h3>If reminders come late</h3>
+      <p>Many phones stop apps to save battery. In AushadhiTrack, open Settings, then Open battery settings, and choose “Not optimised” or “Unrestricted”.</p>
+      <p>On Xiaomi, Redmi, Oppo, Vivo, Realme and OnePlus phones, also look for “Autostart” or “Allow background activity” in the phone’s settings. Then test with a dose a few minutes away and the screen off.</p>
+      <h3>Want to check the file?</h3>
+      <p>Its SHA-256 is <code>7958281441f22e0fa17431c80f09e43fd298ff094c99b2b3b88a72773f228922</code></p>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <h2>Good to know</h2>
+    <ul class="plain">
+      <li>There is no backup. If the phone is lost or the app is uninstalled, the records are gone.</li>
+      <li>Phones can delay or block notifications. Don’t rely on this as the only reminder for a critical medicine.</li>
+      <li>Dose history is kept for 90 days.</li>
+      <li>Updates don’t arrive by themselves. Check this page for new versions.</li>
+    </ul>
   </div></section>
 </main>
-<footer><div class="wrap"><a href="privacy.html">Privacy policy</a><a href="https://github.com/AushadhiTrack/aushadhitrack.github.io/releases">All versions</a><a href="https://github.com/AushadhiTrack/aushadhitrack.github.io/issues">Report a problem</a></div></footer>
+<footer><div class="wrap"><a href="https://github.com/AushadhiTrack/aushadhitrack.github.io/issues">Report a problem</a><a href="https://github.com/AushadhiTrack/aushadhitrack.github.io/releases">All versions</a><a href="privacy.html">Privacy policy</a></div></footer>
+<script>
+const day = document.getElementById('day'), rows = [...day.querySelectorAll('.doses li')], tabs = [...day.querySelectorAll('.tabs button')];
+let who = '';
+const on = b => b.getAttribute('aria-pressed') === 'true';
+function draw() {
+  let pending = 0;
+  tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.who === who));
+  rows.forEach(r => {
+    const [taken, missed] = r.querySelectorAll('button');
+    r.hidden = who !== '' && r.dataset.who !== who;
+    r.querySelector('.left').textContent = (r.dataset.left - on(taken)) + ' left';
+    if (!r.hidden && !on(taken) && !on(missed)) pending++;
+  });
+  document.getElementById('pending').textContent = pending ? pending + (pending > 1 ? ' doses' : ' dose') + ' pending' : 'All doses recorded';
+}
+tabs.forEach(t => t.addEventListener('click', () => { who = t.dataset.who; draw(); }));
+rows.forEach(r => r.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  const was = on(b);
+  r.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b && !was));
+  draw();
+})));
+draw();
+</script>
 </body>
 </html>
